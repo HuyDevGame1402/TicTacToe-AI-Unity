@@ -29,7 +29,7 @@ Dự án hỗ trợ đầy đủ chế độ chơi ngoại tuyến (Offline) mư
 
 ---
 ## 🛠️ Kiến Trúc Hệ Thống & Mã Nguồn (Architecture & Code Structure)
-
+```text
 [Trạng thái bàn cờ hiện tại]
 │
 ▼
@@ -40,8 +40,8 @@ Dự án hỗ trợ đầy đủ chế độ chơi ngoại tuyến (Offline) mư
 │
 ▼
 [Trả về Nước đi có điểm số tối ưu nhất] ──► Thực hiện nước đi trên UI
-
-### Quản lý Thư mục trong `Assets/`
+```
+## Quản lý Cấu trúc Thư mục trong `Assets/`
 ```text
 Assets/
  ├── _Project/               # Thư mục chính của dự án
@@ -54,37 +54,55 @@ Assets/
  │    │    └── UI/           # Quản lý giao diện, menu, thông báo
  │    ├── Prefabs/           # Các đối tượng tái sử dụng (Ô cờ, Hiệu ứng)
  │    └── Sprites/           # Hình ảnh, icon X, O và UI elements
+```
+## 🔬 Chi Tiết Kỹ Thuật Về AI (Technical AI Details)
 
-🔬 Chi Tiết Kỹ Thuật Về AI (Technical AI Details)1.
-1. Thuật toán MinimaxAI sẽ giả lập tất cả các kịch bản có thể xảy ra từ trạng thái bàn cờ hiện tại cho đến khi trò chơi kết thúc (Thắng, Thua, Hòa).
-Lượt của AI (Max): Tìm nước đi để tối đa hóa điểm số (+10).
-Lượt của Người chơi (Min): Giả định người chơi sẽ đi nước tối ưu nhất để giảm tối đa điểm số của AI (-10).
-2. Thuật toán Cắt tỉa Alpha-Beta (Alpha-Beta Pruning)Nhược điểm của Minimax là độ phức tạp thời gian lớn $O(b^d)$ với $b$ là hệ số nhánh và $d$ là độ sâu.
-Alpha-Beta cải tiến bằng cách duy trì hai giá trị:$\alpha$ (Alpha): Giá trị tối thiểu mà người chơi Max chắc chắn đạt được.
-$\beta$ (Beta): Giá trị tối đa mà người chơi Min chắc chắn đạt được.Nếu tại một nhánh con, ta phát hiện một nước đi làm cho kết quả tệ hơn giá trị $\alpha$ hoặc $\beta$ hiện tại, nhánh đó sẽ bị cắt bỏ ngay lập tức (Pruned), giúp tiết kiệm đến 50% thời gian duyệt ở các trạng thái phức tạp.
+### 🧠 Thuật Toán Minimax
+- AI giả lập tất cả các kịch bản có thể từ trạng thái bàn cờ hiện tại cho đến khi kết thúc (Thắng / Thua / Hòa)
+- **Lượt của AI (Max):** Tìm nước đi để tối đa hóa điểm số (`+10`)
+- **Lượt của Người chơi (Min):** Giả định người chơi sẽ đi nước tối ưu nhất để giảm tối đa điểm số của AI (`-10`)
 
-🚀 Hướng Dẫn Cài Đặt & Chạy Dự Án (Installation & Setup)
-Yêu cầu hệ thống (Prerequisites)
-Unity Editor: Phiên bản 2022.3.40f1 (hoặc các phiên bản 2022.3 LTS trở lên).
+### ✂️ Thuật Toán Cắt Tỉa Alpha-Beta (Alpha-Beta Pruning)
+- Nhược điểm của Minimax là độ phức tạp thời gian lớn $O(b^d)$ với $b$ là hệ số nhánh và $d$ là độ sâu
+- Alpha-Beta cải tiến bằng cách duy trì hai giá trị:
+  - $\alpha$ **(Alpha):** Giá trị tối thiểu mà người chơi **Max** chắc chắn đạt được
+  - $\beta$ **(Beta):** Giá trị tối đa mà người chơi **Min** chắc chắn đạt được
+- Nếu một nhánh con cho kết quả tệ hơn $\alpha$ hoặc $\beta$ hiện tại → nhánh đó bị **cắt bỏ ngay (Pruned)**, tiết kiệm đến **50% thời gian duyệt** ở các trạng thái phức tạp
 
-IDE: Visual Studio 2022 / JetBrains Rider / VS Code.
-Các bước thực hiện
-1. Clone mã nguồn từ GitHub: git clone [https://github.com/](https://github.com/)[ten-tai-khoan-cua-ban]/[ten-repo-cua-ban].git
-2. Mở dự án bằng Unity:
- - Mở ứng dụng Unity Hub.
- - Chọn Add -> Add project from disk.
- - Trỏ đường dẫn đến thư mục vừa clone về.
- - Chọn phiên bản Unity 2022.3.40f1 và mở dự án.
-3. Chạy Game:
-  - Trong cửa sổ Project, tìm đến thư mục Assets/_Project/Scenes/.
-  - Mở scene MainMenu (hoặc Gameplay).
-  - Nhấn nút Play ở trên cùng Unity Editor để trải nghiệm.
-  - Dự án được thiết kế theo hướng module hóa (Modular Programming) giúp dễ dàng mở rộng (ví dụ: mở rộng kích thước bàn cờ hoặc thêm thuật toán AI mới).
+---
 
-### Sơ đồ luồng xử lý của AI (AI Workflow)
+## 🚀 Hướng Dẫn Cài Đặt & Chạy Dự Án (Installation & Setup)
 
-Tác Giả (Author)
-Họ và Tên: Nguyễn Đức Huy
+### 🖥️ Yêu Cầu Hệ Thống (Prerequisites)
+- **Unity Editor:** Phiên bản `2022.3.40f1` (hoặc các phiên bản 2022.3 LTS trở lên)
+- **IDE:** Visual Studio 2022 / JetBrains Rider / VS Code
 
-Email: huyco14022004@gmail.com
-LinkedIn: https://www.linkedin.com/in/nguy%E1%BB%85n-%C4%91%E1%BB%A9c-huy-081a73411/
+### 📋 Các Bước Thực Hiện
+
+**1. Clone mã nguồn từ GitHub**
+```bash
+git clone https://github.com/HuyDevGame1402/TicTacToe-AI-Unity.git
+```
+
+**2. Mở dự án bằng Unity**
+- Mở ứng dụng **Unity Hub**
+- Chọn **Add → Add project from disk**
+- Trỏ đường dẫn đến thư mục vừa clone về
+- Chọn phiên bản `2022.3.40f1` và mở dự án
+
+**3. Chạy Game**
+- Trong cửa sổ **Project**, tìm đến `Assets/_Project/Scenes/`
+- Mở scene `MainMenu` (hoặc `Gameplay`)
+- Nhấn nút **▶ Play** trên Unity Editor để trải nghiệm
+
+> 💡 Dự án được thiết kế theo hướng **module hóa (Modular Programming)**, giúp dễ dàng mở rộng — ví dụ: thay đổi kích thước bàn cờ hoặc tích hợp thuật toán AI mới.
+
+---
+
+## 👤 Tác Giả (Author)
+
+| | |
+|---|---|
+| **Họ và Tên** | Nguyễn Đức Huy |
+| **Email** | [huyco14022004@gmail.com](mailto:huyco14022004@gmail.com) |
+| **LinkedIn** | [nguyễn-đức-huy](https://www.linkedin.com/in/nguy%E1%BB%85n-%C4%91%E1%BB%A9c-huy-081a73411/) |
