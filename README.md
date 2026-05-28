@@ -1,4 +1,4 @@
-# ❌ Tic-Tac-Toe AI & Local Multiplayer Game ⭕
+# ❌ Tic-Tac-Toe AI & Local Game ⭕
 
 ![Unity Version](https://img.shields.io/badge/Unity-2022.3.40f1-blue.svg)
 ![Language](https://img.shields.io/badge/Language-C%23-green.svg)
